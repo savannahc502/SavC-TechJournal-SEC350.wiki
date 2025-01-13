@@ -143,7 +143,49 @@ save
 
 On ***web01-savannah*** should now be able to ping by IP address and hostname:
 
-![image](https://github.com/user-attachments/assets/f704591f-40c8-41a3-9205-8a370edf25f0)
+![image](https://github.com/user-attachments/assets/31eb6331-af6f-47cd-a2fe-d94e74f26de7)
 
 # Configuring log01 (CentOS Log Server)
 For now, the log01-savannah log server will be in the DMZ zone with an IP of 172.16.50.5/29
+* Change Network Adapter 1 to the DMZ Lan 
+* Normal steps (network adapter, IP address, hostname, local admin (wheel) user savannah
+* Hostname log01-savannah
+* Change default password(s)
+* DNS/Gateway 172.16.50.2 (DMZ Interface) 
+* IPv4 172.16.50.5/29
+
+Utlize nmtui to Do Networking Setup 
+* [Previous Documentation](https://github.com/savannahc502/SavC-TechJournal-SYS255/wiki/Lab-03%3A-Linux-and-DHCP)
+* Make sure to change to manual, automatic connection
+* DMZ Zone is /29 
+
+```
+passwd root # change root password
+useradd savannah
+passwd savannah
+usermod -aG wheel savannah
+```
+
+Restart the network with the `systemctl restart network`. After this command, when `ifconfig` is run, the new information will be available.
+
+![image](https://github.com/user-attachments/assets/a624d677-c391-4870-9bf0-52a744c26ff4)
+
+# Configuring httpd on web01
+Make sure httpd is active and installed on web01-savannah. 
+* httpd is the same as Apache HTTP Server, an open-source web server developed by the Apache Software Foundation. 
+* Previous Lab: [Simple Web Server and Page CentOS](https://github.com/savannahc502/SavC-TechJournal-SEC260/wiki/Simple-Web-Server-and-Page-CentOS)
+
+Steps to install and setup 80/443 as services:
+```
+yum install -y httpd
+firewall-cmd --permanent --add-port=80/tcp
+firewall-cmd --permanent --add-port=443/tcp
+firewall-cmd --reload
+firewall-cmd --query-port=80/tcp
+firewall-cmd --query-port=443/tcp
+systemctl start httpd
+systemctl enable httpd
+systemctl status httpd
+```
+
+# 
