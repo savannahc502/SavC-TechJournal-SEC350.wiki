@@ -188,4 +188,6 @@ systemctl enable httpd
 systemctl status httpd
 ```
 
-# 
+Further Resource: https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7
+
+# Testing httpd on web01 from rw01
