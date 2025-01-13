@@ -26,3 +26,31 @@ Configure the IP addresses with `nmtui` interface or with commands
 ![{9E1D99B5-8A09-482F-ADC4-E084CCF18FF5}](https://github.com/user-attachments/assets/666d75a8-d1c5-4877-8996-84bfab62050d)
 
 # Configuring fw01 (vyOS)
+vyOS is a fully functional but console based network appliance. In this enterprise, it will be used as a router and firewall. This lab sets up the router functionality. 
+
+vyOS is similar to Cisco in configuration styles: configure, commit, save, and exit. You must save changes before reloading or they won't save. 
+
+Add and set adapters in VSphere
+* Network Adapter 1: SEC-350-01-WAN
+* Network Adapter 2: SEC-350-01-DMZ-savannah.ciak
+* New Network: SEC0350-01-LAN-savannah.ciak
+
+Setting the host name:
+```
+configure
+set system host-name fw01-savannah
+commit 
+save
+exit
+```
+
+[Changing Password](https://support.vyos.io/support/solutions/articles/103000096301-set-change-the-password-of-a-user):
+```
+configure
+set system login user username authentication plaintext-password password
+commit
+save 
+exit 
+```
+
+Interface Assignment 
