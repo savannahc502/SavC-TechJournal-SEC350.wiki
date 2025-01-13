@@ -88,3 +88,62 @@ Reboot the system and test connectivity by pinging a website:
 ![{77813F6C-CC99-490F-B138-1EA50CA4845D}](https://github.com/user-attachments/assets/240e7b76-3bc5-4aac-ac33-626f43de6203)
 
 # Configure web01 (Rocky Web Server) 
+web01-savannah is a Rocky Web Server that will be placed on the DMZ Network with the IP Address of 172.16.50.3/29.
+* Change Network Adapter 1 to the DMZ Lan 
+
+web01-savannah Setup: 
+* Normal steps (network adapter, IP address, hostname, local admin (wheel) user savannah
+* Hostname web01-savannah
+* Change default password(s)
+* DNS/Gateway 172.16.50.2 (DMZ Interface) 
+* IPv4 172.16.50.3/29
+
+Utlize nmtui to Do Networking Setup 
+* [Previous Documentation](https://github.com/savannahc502/SavC-TechJournal-SYS255/wiki/Lab-03%3A-Linux-and-DHCP)
+* Make sure to change to manual, automatic connection
+* DMZ Zone is /29 
+
+```
+passwd root # change root password
+useradd savannah
+passwd savannah
+usermod -aG wheel savannah
+```
+
+Restart the network with the `systemctl restart network`. After this command, when `ifconfig` is run, the new information will be available.
+* At this point the machine should be able to ping the DMZ Interface 172.16.50.2
+* However, pinging outside of the DMZ zone will not work because fw01-savannah is not setup to translate IP addresses from the DMZ zone 
+
+# Configuring fw01 for NAT and DNS Forwarding on fw01
+```
+configure
+set nat source rule 10 description "NAT FROM DMZ to WAN" 
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 172.16.50.0/29
+set nat source rule 10 translation address masquerade
+commit 
+save
+```
+
+![image](https://github.com/user-attachments/assets/e05b79ae-d706-4a26-8512-d39d9fedde04)
+
+
+On ***web01-savannah*** should now be able to ping by IP address, but not hostname yet:
+
+![image](https://github.com/user-attachments/assets/88c6d96e-9098-4575-9f66-374d998aca26)
+
+# Configuring fw01 for DNS forwarding
+```
+set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding allow-from 172.16.50.0/29
+set service dns forwarding system
+commit
+save
+```
+
+On ***web01-savannah*** should now be able to ping by IP address and hostname:
+
+![image](https://github.com/user-attachments/assets/f704591f-40c8-41a3-9205-8a370edf25f0)
+
+# Configuring log01 (CentOS Log Server)
+For now, the log01-savannah log server will be in the DMZ zone with an IP of 172.16.50.5/29
