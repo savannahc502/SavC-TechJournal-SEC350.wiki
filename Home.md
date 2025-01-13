@@ -5,4 +5,4 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 # Projects, Labs, Documentation 
 
 ## Week 1: Introduction, Routing, and DMZ
-[[]]
+[[Lab 1.1 Routing and DMZ](https://champlain.instructure.com/courses/2409474/modules/items/111360423]]
