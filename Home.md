@@ -6,3 +6,9 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 
 ## Week 1: Introduction, Routing, and DMZ
 [[Lab 1.1 Routing and DMZ]]
+
+## Week 2: Logging
+
+[[Lab 2.1 Standardizing on Timezone]]
+
+[[Lab 2.2 Syslog Organization on log01]]
