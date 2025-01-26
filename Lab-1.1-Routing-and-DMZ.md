@@ -229,3 +229,30 @@ rw01-savannah will not be able to reach web01-savannah's httpd web server at htt
 Also on Rw01, change the gateway to 10.0.17.140
 
 ![image](https://github.com/user-attachments/assets/83ff3042-9415-4cc6-89ad-724a8250d364)
+
+## Deliverable 6
+rw01-savannah successfully browsing the test page on my httpd web01 server.
+
+![image](https://github.com/user-attachments/assets/a22dbbc5-1217-4ad7-90b0-3248f456e334)
+
+# Configuring rsyslog services on log01
+[Source](https://www.digitalocean.com/community/tutorials/how-to-view-and-configure-linux-logs-on-ubuntu-debian-and-centos)
+
+log01 will be receiving syslog traffic from fw01 and web01. I need to allow UDP and TCP 514 for syslog traffic permanently. 
+
+> [!NOTE]  
+> rsyslog should be installed and running on log01 (systemctl status rsyslog) If rsyslog is not present, install it. 
+
+```
+rpm -q rsyslog
+sudo yum install -y rsyslog
+sudo systemctl status rsyslog
+sudo systemctl enable --now rsyslog
+sudo firewall-cmd --list-all
+sudo firewall-cmd --permanent --add-port=514/udp
+sudo firewall-cmd --permanent --add-port=514/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all
+```
+
+![image](https://github.com/user-attachments/assets/ba604a84-fcb9-45b2-92d3-250b4e55b719)
