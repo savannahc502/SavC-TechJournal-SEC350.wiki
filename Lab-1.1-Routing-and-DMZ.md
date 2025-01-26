@@ -220,3 +220,5 @@ In this case, we are saying that anything addressed to the 172.16.50.0/29 networ
 * Run `systemctl restart NetworkManager.service.` to save the configurations 
 
 rw01-savannah will not be able to reach web01-savannah's httpd web server at http://172.16.50.3 yet because it is set to use 10.0.17.2 as the default gateway, but it needs a static route for the DMZ network (172.16.50.0/29) to route through fw01's WAN interface (10.0.17.113). 
+
+![image](https://github.com/user-attachments/assets/a8822668-830c-4d47-932a-d959736d0f31)
