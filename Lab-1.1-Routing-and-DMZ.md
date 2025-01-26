@@ -294,3 +294,9 @@ On web01, use the local logger utility to send a syslog message
 ## Deliverable 7
 ![image](https://github.com/user-attachments/assets/c2a4bb57-e3e9-4f6c-94a6-12eed02551b7)
 * Shows the test message arriving in log01’s /var/log/messages file from web01.
+
+# SSH Layered Session rw01->SSH->web01->SSH->log01
+From rw01, use a SSH session to login to web01, from that SSH session login to log01.
+
+## Deliverable 8
+![image](https://github.com/user-attachments/assets/54fafec1-98e6-4a38-9f70-70b698e74311)
