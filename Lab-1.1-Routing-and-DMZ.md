@@ -24,6 +24,8 @@ Configure the IP addresses with `nmtui` interface or with commands
 * `sudo systemctl restart Network Manager`
 
 ![{9E1D99B5-8A09-482F-ADC4-E084CCF18FF5}](https://github.com/user-attachments/assets/666d75a8-d1c5-4877-8996-84bfab62050d)
+> [!WARNING]  
+> Screenshot out of date, had to go back and fix IP address to be 10.0.17.13/24, NOT 10.0.17.113/24 (that's the firewall) 
 
 ## Deliverable 1
 
@@ -221,4 +223,9 @@ In this case, we are saying that anything addressed to the 172.16.50.0/29 networ
 
 rw01-savannah will not be able to reach web01-savannah's httpd web server at http://172.16.50.3 yet because it is set to use 10.0.17.2 as the default gateway, but it needs a static route for the DMZ network (172.16.50.0/29) to route through fw01's WAN interface (10.0.17.113). 
 
-![image](https://github.com/user-attachments/assets/a8822668-830c-4d47-932a-d959736d0f31)
+![image](https://github.com/user-attachments/assets/d6e687ac-6494-488b-83be-ab20adbd3fee)
+* `sudo netplan apply`
+
+Also on Rw01, change the gateway to 10.0.17.140
+
+![image](https://github.com/user-attachments/assets/83ff3042-9415-4cc6-89ad-724a8250d364)
