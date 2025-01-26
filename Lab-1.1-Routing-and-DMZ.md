@@ -240,7 +240,7 @@ rw01-savannah successfully browsing the test page on my httpd web01 server.
 
 log01 will be receiving syslog traffic from fw01 and web01. I need to allow UDP and TCP 514 for syslog traffic permanently. 
 
-> [!NOTE]  
+> [!WARNING]  
 > rsyslog should be installed and running on log01 (systemctl status rsyslog) If rsyslog is not present, install it. 
 
 ```
@@ -270,3 +270,27 @@ On log01, the /etc/rsyslog.conf file needs to be modified to receive syslog mess
 ![image](https://github.com/user-attachments/assets/d0f4ae20-4529-4779-85a3-ef39e5b3351e)
 * Check that rsyslog is listening on the ports 
 * `sudo netstat -tupan | grep 514`
+
+
+# Configuring rsyslog client on web01
+
+> [!WARNING]  
+> rsyslog may not be installed and running on web01. Use systemctl status to test.  If it is not, easy to install with `yum install rsyslog`
+
+
+![image](https://github.com/user-attachments/assets/36daf12d-aa3a-4eab-b644-e9ca469f3b75)
+* Create the above file: `/etc/rsyslog.d/sec350.conf` and restart rsyslog on web01
+> [!IMPORTANT]  
+> The line in sec350.conf means: user=syslog facility, notice=syslog priority, @=UDP, @@ means TCP, so we are only going to send UDP, 172.16.50.5=Remote Syslog Server
+
+# Test rsyslog messaging from web01 to log01
+On log01, tail -f the /var/log/messages file
+* `sudo tail -f /var/log/messages`
+
+On web01, use the local logger utility to send a syslog message
+* `sudo systemctl restart rsyslog`
+* `logger -t test TESTFROMWEB01TOLOG01`
+
+## Deliverable 7
+![image](https://github.com/user-attachments/assets/c2a4bb57-e3e9-4f6c-94a6-12eed02551b7)
+* Shows the test message arriving in log01’s /var/log/messages file from web01.
