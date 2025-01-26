@@ -204,3 +204,19 @@ systemctl status httpd
 Further Resource: https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7
 
 # Testing httpd on web01 from rw01
+rw01's default gateway is 10.0.17.2, we need to tell it that any address in your DMZ should route via your firewall’s WAN interface.
+
+We do this with a static route on rw01.
+
+In this case, we are saying that anything addressed to the 172.16.50.0/29 network will go through the 10.0.17.113 router.
+
+![image](https://github.com/user-attachments/assets/beefaa71-a50d-4e0e-8a48-4e6f4146ddd2)
+* On rw01-savannah, go to edit connections
+
+![image](https://github.com/user-attachments/assets/43431f0b-de7e-4800-866e-0609eb7f589d)
+* Edit connections > Wired connection 1 > IPv4 Settings > Routes > Add
+* Add in the above information
+* OK > Save
+* Run `systemctl restart NetworkManager.service.` to save the configurations 
+
+rw01-savannah will not be able to reach web01-savannah's httpd web server at http://172.16.50.3 yet because it is set to use 10.0.17.2 as the default gateway, but it needs a static route for the DMZ network (172.16.50.0/29) to route through fw01's WAN interface (10.0.17.113). 
