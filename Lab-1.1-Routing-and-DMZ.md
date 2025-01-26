@@ -80,6 +80,8 @@ commit
 save
 ```
 
+![image](https://github.com/user-attachments/assets/75d735df-ac95-46c6-9ec7-081b44c227bf)
+
 **Gateway and DNS**
 The SEC350-WAN interface on fw01 needs to be informed on how to get out to the internet. Set both the default gateway and DNS server to the SEC350-Gateway Firewall at 10.0.17.2.
 ```
@@ -89,6 +91,7 @@ commit
 save
 ```
 
+## Deliverable 2
 Reboot the system and test connectivity by pinging a website: 
 ![{77813F6C-CC99-490F-B138-1EA50CA4845D}](https://github.com/user-attachments/assets/240e7b76-3bc5-4aac-ac33-626f43de6203)
 
@@ -118,6 +121,11 @@ usermod -aG wheel savannah
 Restart the network with the `systemctl restart network`. After this command, when `ifconfig` is run, the new information will be available.
 * At this point the machine should be able to ping the DMZ Interface 172.16.50.2
 * However, pinging outside of the DMZ zone will not work because fw01-savannah is not setup to translate IP addresses from the DMZ zone 
+
+## Deliverable 3
+
+![image](https://github.com/user-attachments/assets/176fff2c-526c-404e-a1b2-eb50859d6dfb)
+
 
 # Configuring fw01 for NAT and DNS Forwarding on fw01
 ```
