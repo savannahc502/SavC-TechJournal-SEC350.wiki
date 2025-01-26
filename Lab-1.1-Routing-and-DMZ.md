@@ -122,12 +122,7 @@ Restart the network with the `systemctl restart network`. After this command, wh
 * At this point the machine should be able to ping the DMZ Interface 172.16.50.2
 * However, pinging outside of the DMZ zone will not work because fw01-savannah is not setup to translate IP addresses from the DMZ zone 
 
-## Deliverable 3
-
-![image](https://github.com/user-attachments/assets/176fff2c-526c-404e-a1b2-eb50859d6dfb)
-
-
-# Configuring fw01 for NAT and DNS Forwarding on fw01
+# Configuring fw01 for NAT Forwarding on fw01
 ```
 configure
 set nat source rule 10 description "NAT FROM DMZ to WAN" 
@@ -141,9 +136,11 @@ save
 ![image](https://github.com/user-attachments/assets/e05b79ae-d706-4a26-8512-d39d9fedde04)
 
 
+## Deliverable #3
 On ***web01-savannah*** should now be able to ping by IP address, but not hostname yet:
 
 ![image](https://github.com/user-attachments/assets/88c6d96e-9098-4575-9f66-374d998aca26)
+* This was messed up a bit due to the lab instructions being slightly unclear and out of order on page 12. Because of this, I setup fw01 for DNS forwarding before taking a screenshot for this deliverable. So, at the time of this screenshot, web01-savannah could ping and resolve google.com. 
 
 # Configuring fw01 for DNS forwarding
 ```
@@ -154,6 +151,7 @@ commit
 save
 ```
 
+## Deliverable #4
 On ***web01-savannah*** should now be able to ping by IP address and hostname:
 
 ![image](https://github.com/user-attachments/assets/31eb6331-af6f-47cd-a2fe-d94e74f26de7)
@@ -181,7 +179,9 @@ usermod -aG wheel savannah
 
 Restart the network with the `systemctl restart network`. After this command, when `ifconfig` is run, the new information will be available.
 
+## Deliverable #5
 ![image](https://github.com/user-attachments/assets/a624d677-c391-4870-9bf0-52a744c26ff4)
+* A screenshot of the ifconfig followed by a successful ping to google.com from log01
 
 # Configuring httpd on web01
 Make sure httpd is active and installed on web01-savannah. 
