@@ -19,7 +19,7 @@ sudo hostnamectl set-hostname rw01-savannah
 Configure the IP addresses with `nmtui` interface or with commands
 * Edit a Connection > Wired Connection > Manual IPv4 Configuration 
 * Default Gateway and DNS: 10.0.17.2
-* Address 10.0.17.113/24
+* Address 10.0.17.13/24
 * `sudo systemctl enable Network Manager`
 * `sudo systemctl restart Network Manager`
 
