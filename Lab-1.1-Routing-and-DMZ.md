@@ -256,3 +256,12 @@ sudo firewall-cmd --list-all
 ```
 
 ![image](https://github.com/user-attachments/assets/ba604a84-fcb9-45b2-92d3-250b4e55b719)
+
+On log01, the /etc/rsyslog.conf file needs to be modified to receive syslog messages over ports 514 tcp and udp.  Uncomment the appropriate lines (see below) and restart the rsyslog service.
+
+![image](https://github.com/user-attachments/assets/5c4a57cc-007b-4200-98f8-4fa23089035f)
+* `sudo nano /etc/rsyslog.conf`
+
+
+* Check that rsyslog is listening on the ports 
+* `sudo netstat -tupan | grep 514`
