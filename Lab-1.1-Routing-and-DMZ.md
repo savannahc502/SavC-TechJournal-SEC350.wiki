@@ -25,6 +25,11 @@ Configure the IP addresses with `nmtui` interface or with commands
 
 ![{9E1D99B5-8A09-482F-ADC4-E084CCF18FF5}](https://github.com/user-attachments/assets/666d75a8-d1c5-4877-8996-84bfab62050d)
 
+## Deliverable 1
+
+![image](https://github.com/user-attachments/assets/1f711edc-4370-4e7a-821c-3a183c357df2)
+
+
 # Configuring fw01 (vyOS)
 vyOS is a fully functional but console based network appliance. In this enterprise, it will be used as a router and firewall. This lab sets up the router functionality. 
 
