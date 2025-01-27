@@ -4,7 +4,7 @@ In order to configure operating system logs on Ubuntu and Rocky (and the mnajori
 Typically, by simply commenting out the traditional file format line in the rsyslog configuration file and restarting the service, you can get a more precise data and time attached to logs. 
 
 Further Readings:
-* [Digital Ocean article](https://www.digitalocean.com/community/tutorials/how-to-view-and-configure-linux-logs-on-ubuntu-debian-and-centos: gives a great overview of viewing and configuring logs on Ubuntu, Debian, and CentOS. 
+* [Digital Ocean article](https://www.digitalocean.com/community/tutorials/how-to-view-and-configure-linux-logs-on-ubuntu-debian-and-centos): gives a great overview of viewing and configuring logs on Ubuntu, Debian, and CentOS. 
 * [Sematext article](https://sematext.com/blog/ubuntu-logs/): Ubuntu Logs 
 
 
