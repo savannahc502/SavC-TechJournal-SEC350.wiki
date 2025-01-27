@@ -6,6 +6,8 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 
 ## Week 1: Introduction, Routing, and DMZ
 [[Lab 1.1 Routing and DMZ]]
+* [[Vyos Commands]]
+* [[Syslog Configurations]]
 
 ## Week 2: Logging
 
