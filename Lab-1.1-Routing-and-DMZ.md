@@ -142,7 +142,7 @@ save
 On ***web01-savannah*** should now be able to ping by IP address, but not hostname yet:
 
 ![image](https://github.com/user-attachments/assets/88c6d96e-9098-4575-9f66-374d998aca26)
-* This was messed up a bit due to the lab instructions being slightly unclear and out of order on page 12. Because of this, I setup fw01 for DNS forwarding before taking a screenshot for this deliverable. So, at the time of this screenshot, web01-savannah could ping and resolve google.com. 
+
 
 # Configuring fw01 for DNS forwarding
 ```
