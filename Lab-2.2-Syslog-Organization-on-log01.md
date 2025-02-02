@@ -71,3 +71,45 @@ Using a chrome remote desktop session on mgmt01, ssh into your log01's named use
 ![image](https://github.com/user-attachments/assets/25818aa3-a6b4-49d4-bea8-9b8274663063)
 
 
+## Log Organization
+
+> [!NOTE]
+> Having all of our remote logs stuffed into log01's  /var/log/messages or /var/log/secure is not helpful. Remote logs should be segregated and ideally stored on reliable and redundant storage in a manner that supports dealing with discrete event types. We are going to store logs in a directory hierarchy in order to provide this organization.
+
+On log01-savfannah
+* `sudo nano /etc/rsyslog.conf`
+
+Comment out the below lines:
+![image](https://github.com/user-attachments/assets/5eb0dbfa-d895-432e-b83c-91f9b152c0e5)
+
+## Custom rsyslog drop in file
+
+```
+cd /etc/rsyslog.d/
+sudo wget://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+systemctl restart rsyslog
+```
+
+![image](https://github.com/user-attachments/assets/c1229819-c6e9-46bd-97ac-558b27060183)
+
+>[!WARNING] 
+> The config file should be saved to /etc/rsyslog.d
+
+This configuration file (03-sec350.conf) will dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset which in turn uses the dynamic template configuration called “DynFile”.
+
+### Deliverable 2: Testing the Configuration 
+
+On web01-savannah:
+```
+logger -t SEC350 Testing web01->log01 custom rsyslog config ciak 
+```
+
+On log01-savannah:
+```
+ls -lR --color /var/log/remote-syslog/
+cat /var/log/remote-syslog/web01-savannah/[log file name]
+```
+
+![image](https://github.com/user-attachments/assets/656609f6-5970-43f9-9108-05555961b101)
+ 
+## Web01: Logging Authorization Events 
