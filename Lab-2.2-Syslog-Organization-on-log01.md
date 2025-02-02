@@ -36,6 +36,8 @@ set nat source rule 20 outbound-interface eth0
 set nat source rule 20 source address 172.16.150.0/24 [note: ip address of LAN network]
 set nat source rule 20 translation address masquerade
 set service dns forwarding listen-address 172.16.150.2 [note: sets DNS to listen to the LANS default gateway]
+set service dns forwarding allow-from 172.16.150.0/24
+set service dns forwarding system
 commit 
 save 
 ```
