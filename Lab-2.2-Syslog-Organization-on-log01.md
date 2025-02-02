@@ -51,13 +51,23 @@ Here are the screenshots of the previous and new NAT source rules for comparison
 
 Following [this](https://drive.google.com/file/d/1PtIapEh_NQN79-nPWrBeVWiTEv5u3tuQ/view?usp=sharing) private Google Drive tutorial
 
+Once configured, from my own browswer logged into my school email I should be able to access mgmt01-savannah and bypass vcenter: 
+* Go to Chrome remote desktop on my computer's browser
+* Select mgmt01-savannah and the default session
+
+![image](https://github.com/user-attachments/assets/2ffead17-c53b-4a55-a691-c264b63a628d)
 
 
-
-## Configure SSH Key Authentication on mgmt01-savannah
+## Configure SSH Key Authentication on mgmt01-savannah to log01-savannah
 Generating remote keygen: 
 ```
 ssh-keygen 
 ssh-copy-id savannah@172.16.50.5 [note: the ip address of log01-savannah]
 ```
+
+### Deliverable 1
+Using a chrome remote desktop session on mgmt01, ssh into your log01's named user account:
+
+![image](https://github.com/user-attachments/assets/25818aa3-a6b4-49d4-bea8-9b8274663063)
+
 
