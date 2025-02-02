@@ -45,6 +45,7 @@ save
 Here are the screenshots of the previous and new NAT source rules for comparison: 
 
 ![image](https://github.com/user-attachments/assets/1425b714-e872-4f84-b744-b6acaab02f4f)
+> Note: this was changed to DMZ TO LAN later
 
 ## Install Chrome Remote Desktop on mgmt01-savannah
 
