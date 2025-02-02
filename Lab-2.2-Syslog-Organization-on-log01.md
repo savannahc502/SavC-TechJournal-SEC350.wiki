@@ -113,3 +113,64 @@ cat /var/log/remote-syslog/web01-savannah/[log file name]
 ![image](https://github.com/user-attachments/assets/656609f6-5970-43f9-9108-05555961b101)
  
 ## Web01: Logging Authorization Events 
+
+On web01-savannah
+```
+cd /etc/rsyslog.d
+ls
+```
+
+Note which client configuration file you have. Open it up in nano and add the authpriv line
+```
+nano sec350.client
+```
+
+![image](https://github.com/user-attachments/assets/d0e00610-dbfa-4e4a-9377-cc4d1d590f74)
+* Restart the rsyslog service on web01
+
+## rw01->ssh->web01 
+SSH into web01 (172.16.50.3) from rw01, make sure you type the wrong password at least once, if you've enabled keybased authentication, passwords aren't really an issue so use an invalid user instead.
+
+![image](https://github.com/user-attachments/assets/de1f9f92-bae5-4ef5-86a7-aba2f2a1b0c2)
+
+### Deliverable 3
+Login to log01 via mgmt01, take a screenshot showing the failed login from your mgmt01 linux system.
+
+![image](https://github.com/user-attachments/assets/2f4cc64f-ff12-4cf7-b5f2-d4d5691a15ed)
+
+## fw01: Logging Authorization Events 
+Adjust the vyos configuration to send authentication messages from fw01 to log01
+>[!WARNING] 
+> vyos does produce a ton of useless authentication messages which we are going to have to deal with at some point.
+
+```
+configure
+set system syslog host 172.16.50.5 facility authpriv level info
+commit
+save
+```
+
+Create failed login attempts: 
+* Exit out of vyos
+* Login again
+* Make a mistake on one of the logins
+
+## Install Tree on log01-savannah (Fixing Error)
+I want to show an organized file structure with the tree system. This has to be installed on log01-savannah. On my machine I got an error when attempting to download tree using `yum install tree`. The error reads "Cannot find a valid baseurl for repo." There's a few ways to fix this, this is how I did it: 
+
+```
+repo_file=/etc/yum.repos.d/CentOS-Base.repo
+cp ${repo_file} ~/CentOS-Base.repo.backup
+sudo sed -i s/#baseurl/baseurl/ ${repo_file}
+sudo sed -i s/[mirrorlist.centos.org/vault.centos.org/](http://mirrorlist.centos.org/vault.centos.org/) ${repo_file}
+sudo sed -i s/[mirror.centos.org/vault.centos.org/](http://mirror.centos.org/vault.centos.org/) ${repo_file}
+sudo yum clean all
+```
+
+Now I can install tree using `sudo yum install tree`
+
+### Deliverable 4
+
+![image](https://github.com/user-attachments/assets/7e42491d-40f8-44d6-a994-859bba3d29a2)
+
+
