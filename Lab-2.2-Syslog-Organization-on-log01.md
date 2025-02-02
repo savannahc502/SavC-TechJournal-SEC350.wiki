@@ -39,3 +39,8 @@ set service dns forwarding listen-address 172.16.150.2 [note: sets DNS to listen
 commit 
 save 
 ```
+
+Here are the screenshots of the previous and new NAT source rules for comparison: 
+
+![image](https://github.com/user-attachments/assets/1425b714-e872-4f84-b744-b6acaab02f4f)
+
