@@ -44,3 +44,17 @@ Here are the screenshots of the previous and new NAT source rules for comparison
 
 ![image](https://github.com/user-attachments/assets/1425b714-e872-4f84-b744-b6acaab02f4f)
 
+## Install Chrome Remote Desktop on mgmt01-savannah
+
+Following [this](https://drive.google.com/file/d/1PtIapEh_NQN79-nPWrBeVWiTEv5u3tuQ/view?usp=sharing) private Google Drive tutorial
+
+
+
+
+## Configure SSH Key Authentication on mgmt01-savannah
+Generating remote keygen: 
+```
+ssh-keygen 
+ssh-copy-id savannah@172.16.50.5 [note: the ip address of log01-savannah]
+```
+
