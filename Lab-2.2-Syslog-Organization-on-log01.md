@@ -31,7 +31,7 @@ Set the NAT source rule for DMZ. Also, make sure to add additional DNS forwardin
 
 ```
 configure
-set nat source rule 20 description "NAT FROM DMZ to WAN"
+set nat source rule 20 description "NAT FROM DMZ to LAN"
 set nat source rule 20 outbound-interface eth0
 set nat source rule 20 source address 172.16.150.0/24 [note: ip address of LAN network]
 set nat source rule 20 translation address masquerade
