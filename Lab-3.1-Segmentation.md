@@ -20,6 +20,10 @@ wks01-savannah will be a Windows 10 VM that represents a typical client in the i
   - Control Panel > Network and Internet > Network and Sharing Center. 
   - Ethernet 0 Properties > IPv4 Properties > Internet Protocol Version 4
 
+## Deliverable 1
+![image](https://github.com/user-attachments/assets/1ade3772-a102-4341-92ad-ae8245967f0e)
+
+
 # Step 2: Update fw01 - LAN Configuration
 
 In [week 1](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-1.1-Routing-and-DMZ#configuring-fw01-for-nat-forwarding-on-fw01) I created a NAT source rule 10 for the DMZ. In [week 2](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-2.2-Syslog-Organization-on-log01#fw01-savannah-lan-nat-rule), I created a new NAT source rule 20 for the LAN.  In this lab, I need to create a source rule 30 for NAT FROM MGMT to WAN. On fw01-savannah: 
@@ -27,9 +31,9 @@ In [week 1](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-1.1
 ```
 configure
 set nat source rule 30 description "NAT FROM MGMT to WAN"
-set nat source rule 20 outbound-interface eth0
-set nat source rule 20 source address 172.16.50.0/29 [note: ip address of WAN network]
-set nat source rule 20 translation address masquerade
+set nat source rule 30 outbound-interface eth0
+set nat source rule 30 source address 172.16.50.0/29 [note: ip address of WAN network]
+set nat source rule 30 translation address masquerade
 commit 
 save 
 ```
