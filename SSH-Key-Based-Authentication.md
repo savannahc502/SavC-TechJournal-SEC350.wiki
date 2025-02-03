@@ -10,4 +10,5 @@ SSH (Secure Shell) key-based authentication is a method of logging into a remote
 >[!NOTE]
 > **Permissions**: Ensure the permissions of `~/.ssh` and `~/.ssh/authorized_keys` are correctly set. Use `chmod 700 ~/.ssh` and `chmod 600 ~/.ssh/authorized_keys`.
 
-For a more in-depth guide on how to automate authorized ssh users with passwordless login, see [this lab](https://github.com/savannahc502/SavC-TechJournal-SYS265/wiki/Part-2%3A-Git-and-Linux-SSH-Script). 
+> [!TIP]
+> For a more in-depth guide on how to automate authorized ssh users with passwordless login, see [this lab](https://github.com/savannahc502/SavC-TechJournal-SYS265/wiki/Part-2%3A-Git-and-Linux-SSH-Script). 
