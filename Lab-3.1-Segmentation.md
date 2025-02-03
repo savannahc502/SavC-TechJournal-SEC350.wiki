@@ -44,6 +44,12 @@ save
 * wks01-savannah should be able to access the web server that is in the DMZ zone 
 
 # Step 3: Configure fw-mgmt
+Refer to the network diagram in the start of the lab documentation to understand the importance of setting up this firewall. Originally, there was a singular mgmt vm on the LAN. Now, I want to have a second firewall (fw-mgmt-savannah) to separate the main LAN production network from the systems used by administrators to manage this network (mgmt02-savannah and wazuh). 
+
+Configure the interfaces as below on **fw-mgmt-savanna**h: 
+
+![image](https://github.com/user-attachments/assets/544a98bd-eda1-4b64-9595-d68e48f9f4db)
+
 
 
 
