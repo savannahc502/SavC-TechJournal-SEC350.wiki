@@ -80,6 +80,7 @@ On log01-savfannah
 * `sudo nano /etc/rsyslog.conf`
 
 Comment out the below lines:
+
 ![image](https://github.com/user-attachments/assets/5eb0dbfa-d895-432e-b83c-91f9b152c0e5)
 
 ## Custom rsyslog drop in file
