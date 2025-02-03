@@ -38,6 +38,17 @@ commit
 save 
 ```
 
+## Deliverable 2
+
+![image](https://github.com/user-attachments/assets/215a7013-42bc-42e8-82bb-b9f7b808569e)
+* wks01-savannah should be able to access the web server that is in the DMZ zone 
+
+# Step 3: Configure fw-mgmt
+
+
+
+***
+
 ```
 set service dns forwarding listen-address 172.16.200.2 
 set service dns forwarding allow-from 172.16.200.0/28
