@@ -92,3 +92,5 @@ mgmt02 is the windows server that will be placed on the management segment
 * Hostname: mgmt02-savannah
 * Change default password
 * Privileged account (savannah) 
+
+# Step 5: RIP on FW1 and FW-MGMT
