@@ -50,13 +50,32 @@ Configure the interfaces as below on **fw-mgmt-savanna**h:
 
 ![image](https://github.com/user-attachments/assets/544a98bd-eda1-4b64-9595-d68e48f9f4db)
 
+Refer to [VyOS Commands Documentation](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Vyos-Commands) for setup:
+* Change VyOS default password 
+* Set hostname `fw-mgmt-savannah`
+* If DHCP configuration exists when show interfaces is run, delete it
+* Set a Description and IP Address on Each Interface
+  - eth0:  LAN-172.16.150.3/24
+  - eth1:  MGMT-172.16.200.2/28
 
+![image](https://github.com/user-attachments/assets/1d113ada-a554-4d07-babb-57aacc32cc14)
+* Run `show interfaces` to confirm changes 
 
+Set the following: 
+* gateway next-hop (static route) 
+* name server to your fw01’s LAN interface address (172.16.150.2).  
+* set dns forwarding such that requests are allowed from your management subnet and management interface.
 
-***
 
 ```
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+
+set system name-server 172.16.150.2
+
 set service dns forwarding listen-address 172.16.200.2 
 set service dns forwarding allow-from 172.16.200.0/28
 set service dns forwarding system
+
+commit 
+save
 ```
