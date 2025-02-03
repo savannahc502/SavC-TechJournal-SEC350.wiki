@@ -14,3 +14,4 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 [[Lab 2.1 Standardizing on Timezone]]
 
 [[Lab 2.2 Syslog Organization on log01]]
+* [[SSH Key-Based Authentication]]
