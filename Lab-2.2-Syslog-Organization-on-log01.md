@@ -157,7 +157,10 @@ Create failed login attempts:
 * Make a mistake on one of the logins
 
 ## Install Tree on log01-savannah (Fixing Error)
-I want to show an organized file structure with the tree system. This has to be installed on log01-savannah. On my machine I got an error when attempting to download tree using `yum install tree`. The error reads "Cannot find a valid baseurl for repo." There's a few ways to fix this, this is how I did it: 
+I want to show an organized file structure with the tree system. This has to be installed on log01-savannah. 
+
+>![CAUTION]
+> On my machine I got an error when attempting to download tree using `yum install tree`. The error reads "Cannot find a valid baseurl for repo." There's a few ways to fix this, this is how I did it: 
 
 ```
 repo_file=/etc/yum.repos.d/CentOS-Base.repo
