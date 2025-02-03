@@ -141,7 +141,7 @@ Login to log01 via mgmt01, take a screenshot showing the failed login from your 
 
 ## fw01: Logging Authorization Events 
 Adjust the vyos configuration to send authentication messages from fw01 to log01
->[!WARNING] 
+>[!NOTE] 
 > vyos does produce a ton of useless authentication messages which we are going to have to deal with at some point.
 
 ```
