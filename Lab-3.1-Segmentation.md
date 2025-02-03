@@ -61,6 +61,8 @@ Refer to [VyOS Commands Documentation](https://github.com/savannahc502/SavC-Tech
 ![image](https://github.com/user-attachments/assets/1d113ada-a554-4d07-babb-57aacc32cc14)
 * Run `show interfaces` to confirm changes 
 
+## DNS and Static Routing
+
 Set the following: 
 * gateway next-hop (static route) 
 * name server to your fw01’s LAN interface address (172.16.150.2).  
