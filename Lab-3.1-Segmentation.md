@@ -22,7 +22,7 @@ wks01-savannah will be a Windows 10 VM that represents a typical client in the i
 
 # Step 2: Update fw01 - LAN Configuration
 
-In [week 1](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-1.1-Routing-and-DMZ#configuring-fw01-for-nat-forwarding-on-fw01) I created a NAT source rule 10 for the DMZ. In [week 2](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-2.2-Syslog-Organization-on-log01#fw01-savannah-lan-nat-rule), I created a new NAT source rule 20 for the LAN.  In this lab, I need to create a source rule 30 for NAT FROM MGMT to WAN. 
+In [week 1](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-1.1-Routing-and-DMZ#configuring-fw01-for-nat-forwarding-on-fw01) I created a NAT source rule 10 for the DMZ. In [week 2](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-2.2-Syslog-Organization-on-log01#fw01-savannah-lan-nat-rule), I created a new NAT source rule 20 for the LAN.  In this lab, I need to create a source rule 30 for NAT FROM MGMT to WAN. On fw01-savannah: 
 
 ```
 configure
