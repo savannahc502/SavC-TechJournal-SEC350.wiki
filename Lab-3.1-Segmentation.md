@@ -34,9 +34,12 @@ set nat source rule 30 description "NAT FROM MGMT to WAN"
 set nat source rule 30 outbound-interface eth0
 set nat source rule 30 source address 172.16.50.0/29 [note: ip address of WAN network]
 set nat source rule 30 translation address masquerade
+commit 
+save 
+```
+
+```
 set service dns forwarding listen-address 172.16.200.2 
 set service dns forwarding allow-from 172.16.200.0/28
 set service dns forwarding system
-commit 
-save 
 ```
