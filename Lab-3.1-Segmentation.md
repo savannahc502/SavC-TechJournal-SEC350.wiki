@@ -28,11 +28,8 @@ In [week 1](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-1.1
 configure
 set nat source rule 30 description "NAT FROM MGMT to WAN"
 set nat source rule 20 outbound-interface eth0
-set nat source rule 20 source address 172.16.150.0/24 [note: ip address of WAN  network]
+set nat source rule 20 source address 172.16.50.0/29 [note: ip address of WAN network]
 set nat source rule 20 translation address masquerade
-set service dns forwarding listen-address 172.16.150.2 [note: sets DNS to listen to the LANS default gateway]
-set service dns forwarding allow-from 172.16.150.0/24
-set service dns forwarding system
 commit 
 save 
 ```
