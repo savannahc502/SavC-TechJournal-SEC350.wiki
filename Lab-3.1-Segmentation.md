@@ -81,3 +81,14 @@ set service dns forwarding system
 commit 
 save
 ```
+
+# Step 4: Configure mgmt02
+mgmt02 is the windows server that will be placed on the management segment 
+* Management Network adapter 
+* IP Address: 172.16.200.11
+* Netmask: 255.255.255.240 
+* Gateway: 172.16.200.2
+* DNS: 172.16.200.2
+* Hostname: mgmt02-savannah
+* Change default password
+* Privileged account (savannah) 
