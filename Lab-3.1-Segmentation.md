@@ -58,7 +58,7 @@ Refer to [VyOS Commands Documentation](https://github.com/savannahc502/SavC-Tech
   - eth0:  LAN-172.16.150.3/24
   - eth1:  MGMT-172.16.200.2/28
 
-![image](https://github.com/user-attachments/assets/1d113ada-a554-4d07-babb-57aacc32cc14)
+![image](https://github.com/user-attachments/assets/f35e5284-1f5e-4841-b62f-dd6e966e6178)
 * Run `show interfaces` to confirm changes 
 
 ## DNS and Static Routing
