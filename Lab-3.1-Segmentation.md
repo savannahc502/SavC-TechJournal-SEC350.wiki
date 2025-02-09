@@ -136,6 +136,8 @@ Since we will set up the wazuh server on the jump box, we no longer need log01-s
 In the next lab, we will install wazuh on the jump box. This step configures the box on the SEC350-MGMT network. 
 * Set the Network adapter on management segment
 * Boot up the box (will take a bit) 
+* Change default password
+* Create named sudo user
 
 IP Information:
 * IP: 172.16.200.10/28
