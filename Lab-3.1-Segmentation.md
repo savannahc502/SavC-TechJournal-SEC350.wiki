@@ -38,6 +38,10 @@ commit
 save 
 ```
 
+```
+set service dns forwarding listen-address 172.16.200.2
+```
+
 ## Deliverable 2
 
 ![image](https://github.com/user-attachments/assets/215a7013-42bc-42e8-82bb-b9f7b808569e)
