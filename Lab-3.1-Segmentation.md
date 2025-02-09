@@ -94,3 +94,22 @@ mgmt02 is the windows server that will be placed on the management segment
 * Privileged account (savannah) 
 
 # Step 5: RIP on FW1 and FW-MGMT
+
+Rather than double NAT from MGMT to LAN and LAN to WAN we will implement RIP which will greatly simplify the routing from MGMT to LAN.  It will also increase our visibility for sensors outside of the MGMT network.
+* We are going to configure fw1 and fw-mgmt in such a way that they know of each other's attached networks.
+
+On fw01, enable RIP on eth2(LAN) and advertise the DMZ Network
+```
+set protocols rip interface eth2
+set protocols rip network 172.16.50.0/29
+```
+
+On fw-mgmt, Enable RIP on eth0(LAN) and advertise the MGMT network
+```
+set protocols rip interface eth0
+set protocols rip network '172.16.200.0/28'
+```
+
+On fw01, you should have already allowed NAT traffic from the MGMT network (rule 30).
+
+## Deliverable 3
