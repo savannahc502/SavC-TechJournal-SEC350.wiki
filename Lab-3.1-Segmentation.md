@@ -143,7 +143,7 @@ IP Information:
 * DNS: 172.16.200.2	
 * Hostname: wazuh-savannah
 
-Use netplan file linked here to setup the ip information above: 
+Use [netplan file linked here](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/wazuh_netplan.yaml) to setup the ip information above: 
 ```
 cd /etc/netplan
 vi 00-installer-config.yaml
