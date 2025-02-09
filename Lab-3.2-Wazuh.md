@@ -48,6 +48,17 @@ curl -o wazuh-agent-4.7.5-1.x86_64.rpm https://packages.wazuh.com/4.x/yum/wazuh-
 
 ```
 sudo systemctl daemon-reload
-sudo enable wazuh-agent
-sudo start wazuh-agent
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
 ```
+
+## Deliverable 2
+Wazuh screenshot that shows the registered agent on web01
+
+![image](https://github.com/user-attachments/assets/b8ce1b0f-b171-43a1-815c-ca9bf0331ad0)
+
+
+## Deliverable 3 
+Attempt an ssh login using an invalid user on web01. Search web01's wazuh security events until you find the associated event.
+
+![image](https://github.com/user-attachments/assets/6d6f9a62-ab3e-4658-bde9-4395bd22132a)
