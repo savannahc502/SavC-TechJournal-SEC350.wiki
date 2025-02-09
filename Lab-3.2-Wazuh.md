@@ -62,3 +62,8 @@ Wazuh screenshot that shows the registered agent on web01
 Attempt an ssh login using an invalid user on web01. Search web01's wazuh security events until you find the associated event.
 
 ![image](https://github.com/user-attachments/assets/6d6f9a62-ab3e-4658-bde9-4395bd22132a)
+
+## Deliverable 4
+![image](https://github.com/user-attachments/assets/37a4849e-ba8d-4a66-965f-453a22aef2af)
+
+Agent files location
