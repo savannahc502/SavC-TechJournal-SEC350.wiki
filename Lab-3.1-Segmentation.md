@@ -125,3 +125,28 @@ set system name-server 172.16.150.2
 ```
 
 ## Deliverable 3
+
+![image](https://github.com/user-attachments/assets/a1ce6b9f-82cf-4db5-98ea-a6878e1cd21a)
+* Ping on mngmt02 to champlain.edu to show that the firewalls have been configured properly and DNS requests are able to leave the segmented networks. 
+
+# Step 6: Shutdown log01-savannah 
+Since we will set up the wazuh server on the jump box, we no longer need log01-savannah. Turn it off. 
+
+# Configure jump01-savannah for wazuh
+In the next lab, we will install wazuh on the jump box. This step configures the box on the SEC350-MGMT network. 
+* Set the Network adapter on management segment
+* Boot up the box (will take a bit) 
+
+IP Information:
+* IP: 172.16.200.10/28
+* Gateway:  172.16.200.2
+* DNS: 172.16.200.2	
+* Hostname: wazuh-savannah
+
+Use netplan file linked here to setup the ip information above: 
+```
+cd /etc/netplan
+vi 00-installer-config.yaml
+sudo netplan apply
+sudo hostnamectl set-hostname wazuh-savannah
+```
