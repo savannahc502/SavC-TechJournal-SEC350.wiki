@@ -32,7 +32,7 @@ In [week 1](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-1.1
 configure
 set nat source rule 30 description "NAT FROM MGMT to WAN"
 set nat source rule 30 outbound-interface eth0
-set nat source rule 30 source address 172.16.50.0/29 [note: ip address of WAN network]
+set nat source rule 30 source address 172.16.200.0/28
 set nat source rule 30 translation address masquerade
 commit 
 save 
