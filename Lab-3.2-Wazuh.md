@@ -5,7 +5,7 @@
 In this lab, I am going to setup a modern logging system using the Wazuh opensource, ELK based SIEM. Unlike
 a traditionally syslog client and server, Wazuh allows us to install agents on supported systems. Agents can refine that information sent to their SIEM for streamlined analysis.
 
-# Installation
+# Installation on wazuh-savannah
 
 For this lab, the professor directed us to use wazuh version 7. Take a screenshot of the jump vm (wazuh-savannah). Then run these commands: 
 ```
@@ -18,3 +18,36 @@ The install will take a little bit. At the end of the install, you should see a 
 * User: admin
 * Password: <a longish random password> Make note of this!
 
+## Deliverable 1
+Make sure that the wazuh server is accessible via web browser on mgmt01-savannah
+
+![image](https://github.com/user-attachments/assets/68789e62-2353-447a-8967-af0ba6efcfa7)
+
+
+# Wazuh/OSSEC Agent on web01-savannah
+1. Find the groups screen in Wazuh, create a new group called linux
+   - Management > Groups > Add new group
+2. Find the agents screen in Wazuh
+   - 
+3. Deploy a new agent with the following configurations: 
+   - Redhat/CentoS
+     -  RPM amd64 Linux option
+   - CentOS 6 or higher (Note, it will work on rocky 8)
+   - x86_64
+   - 172.16.200.10
+   - Linux
+4. This will give you the syntax for a command that you can run on Web01 to install
+the agent
+5. Run the command on your web01 server
+
+```
+curl -o wazuh-agent-4.7.5-1.x86_64.rpm https://packages.wazuh.com/4.x/yum/wazuh-agent-4.7.5-1.x86_64.rpm && sudo WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_GROUP='linux' rpm -ihv wazuh-agent-4.7.5-1.x86_64.rpm
+```
+
+6. Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01
+
+```
+sudo systemctl daemon-reload
+sudo enable wazuh-agent
+sudo start wazuh-agent
+```
