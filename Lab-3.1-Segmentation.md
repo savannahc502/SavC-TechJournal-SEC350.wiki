@@ -132,7 +132,7 @@ set system name-server 172.16.150.2
 # Step 6: Shutdown log01-savannah 
 Since we will set up the wazuh server on the jump box, we no longer need log01-savannah. Turn it off. 
 
-# Configure jump01-savannah for wazuh
+# Step 7: Configure jump01-savannah for wazuh
 In the next lab, we will install wazuh on the jump box. This step configures the box on the SEC350-MGMT network. 
 * Set the Network adapter on management segment
 * Boot up the box (will take a bit) 
@@ -160,3 +160,54 @@ sudo hostnamectl set-hostname wazuh-savannah
 ![image](https://github.com/user-attachments/assets/eb7fdb64-c0fe-460b-813e-df421d5bb4a4)
 
 * Reboot the wazuh-savannah so the hostname shows up and then show off configuration via ping
+
+# Step 8: Update client logging configurations
+
+> [!NOTE]
+> fw01 and web01 have stale syslog configurations because we have decommissioned log01.  Remove those log forwarding messages from the vyos syslog configuration and the web01 client configuration.  In the near future, our wazuh agents will forward specific messages (instead of all of them)
+
+On web01, remove your rsyslog dropin configuration from /etc/rsyslog.d:
+```
+cd /etc/rsyslog.d
+rm sec350.conf
+```
+
+On fw1, remove syslog host 172.16.50.5 setting from configuration:
+```
+configure
+delete system syslog host 172.16.50.5
+commit 
+save
+```
+
+## Deliverable 5
+Deliverable 5.  On mgmt1, provide a screenshot similar to the one below showing:
+* ssh from mgmt1 on LAN to wazuh on MGMT
+* another ping to google
+* traceroute to champlain.edu with 4 hops
+
+![image](https://github.com/user-attachments/assets/7ee3ea8e-e86e-4138-9292-156109b7ed49)
+
+## Deliverable 6
+
+![image](https://github.com/user-attachments/assets/0f20c2df-87eb-40e1-a643-a092b115db2d)
+* Shows a ping from web01 to wazuh.
+
+## Deliverable 7
+Export the firewall configurations at the end of week 3 for fw-mgmt and fw1.  The following command line will provide the most usable format.  Provide screenshots or links to your firewall configurations in github.
+
+```
+show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" >> output.txt
+less output.txt
+```
+
+### fw01-savannah
+
+![image](https://github.com/user-attachments/assets/525d8c09-5d5b-4869-b749-09dfe195200a)
+
+![image](https://github.com/user-attachments/assets/62937f95-a78b-4d84-ad65-5cc9b62c3770)
+
+
+### fw-mgmt-savannah
+
+![image](https://github.com/user-attachments/assets/9babe3d5-7833-4b8c-a781-f0f18a83d6d7)
