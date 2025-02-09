@@ -152,3 +152,11 @@ vi 00-installer-config.yaml
 sudo netplan apply
 sudo hostnamectl set-hostname wazuh-savannah
 ```
+
+![image](https://github.com/user-attachments/assets/36f802ab-c40b-4f7b-b069-8e67e3bc02af)
+
+## Deliverable 4
+
+![image](https://github.com/user-attachments/assets/eb7fdb64-c0fe-460b-813e-df421d5bb4a4)
+
+* Reboot the wazuh-savannah so the hostname shows up and then show off configuration via ping
