@@ -187,5 +187,14 @@ Submit a screenshot showing a LAN-TO-WAN browsing session between wks01 and cham
 ![image](https://github.com/user-attachments/assets/532a3359-1860-48a0-959f-53752f470790)
 
 # Configure LAN to DMZ Firewall
+As communication between LAN and DMZ is currently broken, I need to: 
+* Create a firewall
+* Assign to the appropriate zone policy
+* Adjust it to only allow the traffic we want to go through.  
+* Goal: Want wks01 to be able to browse to web01 and want mgmt01 to ssh into anything on the DMZ.
+
+With that in mind, I need to create firewall rules on LAN-TO-DMZ that allows:
+* 80/tcp from LAN to web01.
+* 22/tcp from mgmt01 to the DMZ
 
 
