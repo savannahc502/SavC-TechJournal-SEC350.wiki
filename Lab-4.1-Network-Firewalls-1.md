@@ -118,3 +118,29 @@ save
 
 
 # Wazuh Ports 1515/TCP and 1516/TCP
+
+Currently the firewall rules drop all traffic except port 80 to web01 from the WAN. Currently, the wazuh traffic doesn’t work between DMZ and LAN. The Wazuh server expects clients to connect to it via tcp/1514 and tcp/1515. 
+
+## Deliverable 3
+
+Pinged 172.16.200.10 (wazuh) from rw01-savannah, which failed and was captured on fw01-savannah. 
+
+![image](https://github.com/user-attachments/assets/28d43d2f-ff29-41d4-bdf6-c8fd6f3ae25a)
+
+* Debugging technique, purposefully creating failed messages and watching them get logged. 
+
+***
+I need to now create firewall rule allows 1514,1515 TCP through the DMZ-to-LAN firewall. Additonally, rules need to be established to allow connections back through. 
+
+```
+set firewall name DMZ-to-LAN rule 10 description "agent to wazuh"
+set firewall name DMZ-to-LAN rule 10 action accept
+set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall name DMZ-to-LAN rule 10 destination port 1514,1515
+set firewall name DMZ-to-LAN rule 10 protocol TCP
+
+set firewall name DMZ-to-LAN rule 1 description "allow connections back out"
+set firewall name DMZ-to-LAN rule 1 action accept
+set firewall name DMZ-to-LAN rule 1 state established enable
+
+```
