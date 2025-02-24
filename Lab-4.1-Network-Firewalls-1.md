@@ -197,4 +197,24 @@ With that in mind, I need to create firewall rules on LAN-TO-DMZ that allows:
 * 80/tcp from LAN to web01.
 * 22/tcp from mgmt01 to the DMZ
 
+```
+set firewall name LAN-to-DMZ rule 10 description "allow 80/tcp from LAN to web01"
+set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall name LAN-to-DMZ rule 10 destination port 80
+set firewall name LAN-to-DMZ rule 10 protocol tcp
 
+set firewall name LAN-to-DMZ rule 20 description "allow 22/tcp from mgmt01 to DMZ"
+set firewall name LAN-to-DMZ rule 20 action accept
+set firewall name LAN-to-DMZ rule 20 source address 172.16.150.10
+set firewall name LAN-to-DMZ rule 20 destination port 22
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+```
+
+# DMZ to LAN Firewall
+
+```
+set firewall name DMZ-to-LAN rule 1 action accept |  
+set firewall name DMZ-to-LAN rule 1 state establish enable |  
+set firewall name DMZ-to-LAN rule 1 state related enable |  
+```
