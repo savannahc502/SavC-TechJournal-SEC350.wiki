@@ -290,23 +290,30 @@ set firewall name MGMT-to-LAN rule 1 state established enable
 ## Deliverable 8
 Show correct connections from mgmt02-savannah
 
+![image](https://github.com/user-attachments/assets/a783a58e-e282-43f5-b7db-40c8fa0fc435)
+
+
 ## Deliverable 9
 `show zone` on fw-mgmt-savannah
+
+![image](https://github.com/user-attachments/assets/4b17ac8d-fe42-416b-89d1-0aace22af1bc)
 
 ## Deliverable 10
 `show firewall name LAN-TO-MGMT` on fw-mgmt-savannah
 
+![image](https://github.com/user-attachments/assets/6f8e13cc-a6aa-42cc-b8aa-9850175c604b)
+
+
 ## Deliverable 11
 `show firewall name MGMT-TO-LAN` on fw-mgmt-savannah
+
+![image](https://github.com/user-attachments/assets/19b5841d-6499-42bc-a33e-8ddf282b8839)
+
 
 ## Deliverable 12
 From mgmt01, Run an ssh test on web01 with a tag that indicates that this is a test of fw-mgmt. Take a screenshot of the resulting log within wazuh.
 
+![image](https://github.com/user-attachments/assets/82292e8a-c93d-43b5-bdfa-74199c53fe58)
 
 
-troubleshooting
-
-delete the source address in the lantomgmt rule
-
-![image](https://github.com/user-attachments/assets/a93054ba-9929-43f6-84ca-2594bbd46ceb)
 
