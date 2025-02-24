@@ -293,3 +293,19 @@ set firewall name MGMT-to-LAN rule 1 description "allow connections back out"
 set firewall name MGMT-to-LAN rule 1 action accept
 set firewall name MGMT-to-LAN rule 1 state established enable
 ```
+
+## Deliverable 8
+Show correct connections from mgmt02-savannah
+
+## Deliverable 9
+`show zone` on fw-mgmt-savannah
+
+## Deliverable 10
+`show firewall name LAN-TO-MGMT` on fw-mgmt-savannah
+
+## Deliverable 11
+`show firewall name MGMT-TO-LAN` on fw-mgmt-savannah
+
+## Deliverable 12
+From mgmt01, Run an ssh test on web01 with a tag that indicates that this is a test of fw-mgmt. Take a screenshot of the resulting log within wazuh.
+
