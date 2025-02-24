@@ -214,7 +214,57 @@ set firewall name LAN-to-DMZ rule 20 protocol tcp
 # DMZ to LAN Firewall
 
 ```
-set firewall name DMZ-to-LAN rule 1 action accept |  
-set firewall name DMZ-to-LAN rule 1 state establish enable |  
-set firewall name DMZ-to-LAN rule 1 state related enable |  
+set firewall name DMZ-to-LAN rule 1 action accept 
+set firewall name DMZ-to-LAN rule 1 state establish enable 
+set firewall name DMZ-to-LAN rule 1 state related enable 
+```
+
+## Deliverable 6
+
+Screenshot showing web session between wks01 and web01.
+
+![image](https://github.com/user-attachments/assets/d66a5ffc-7ca6-4751-8429-3c5351142dc0)
+
+## Deliverable 7
+
+ssh into web01 from using the username testwazuhafterfirewall.  Attempt this until the session is closed by web01. Provide a screenshot similar to the one below that shows a related security event in wazuh, after fw1 was configured.
+
+![image](https://github.com/user-attachments/assets/d8443325-3927-46fc-9633-fcc208855832)
+
+
+# Configuring fw-mgmt-savannah
+
+Now we have to redo similar steps but on the fw-mgmt-savannah firewall:
+* Create LAN and MGMT zones on fw-mgmt
+  * Create both zones and assign the correct interfaces and firewalls.
+* Create a LAN-to-MGMT firewall that:
+  * Allows 1514,1515/tcp from LAN to wazuh
+  * Allows 443/tcp from mgmt01 on LAN to wazuh
+  * Allows 22/tcp from mgmt01 on LAN to wazuh
+  * Allows established traffic back through the related firewall
+* Create a MGMT-TO-LAN firewall that:
+  * Allows MGMT to initiate any connection to the LAN
+  * Allows MGMT to initiate any connection to the DMZ
+  * Allows established traffic back again
+
+Zones:
+```
+set zone-policy zone LAN interface eth0
+set zone-policy zone MGMT interface eth2
+set firewall name LAN-to-MGMT default-action drop
+set firewall name MGMT-to-WAN default-action drop
+set firewall name LAN-to-MGMT enable-default-log
+set firewall name MGMT-to-LAN enable-default-log
+set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
+set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
+```
+
+LAN to MGMT
+```
+set firewall name LAN-to-MGMT rule 10 description "agent to wazuh server"
+set firewall name LAN-to-MGMT rule 10 action accept
+set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 10 destination port 1514,1515
+set firewall name LAN-to-MGMT rule 10 protocol tcp
+
 ```
