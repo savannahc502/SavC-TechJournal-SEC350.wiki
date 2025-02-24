@@ -250,7 +250,7 @@ Now we have to redo similar steps but on the fw-mgmt-savannah firewall:
 Zones:
 ```
 set zone-policy zone LAN interface eth0
-set zone-policy zone MGMT interface eth2
+set zone-policy zone MGMT interface eth1
 set firewall name LAN-to-MGMT default-action drop
 set firewall name MGMT-to-WAN default-action drop
 set firewall name LAN-to-MGMT enable-default-log
