@@ -90,3 +90,11 @@ save
 ```
 
 ![image](https://github.com/user-attachments/assets/14368121-feae-49f4-9560-5da7dc14996d)
+
+## Deliverable 2 
+
+![image](https://github.com/user-attachments/assets/129ecec9-702b-417f-9116-0ded41c6af94)
+
+Shows a failed wget or followed by a successful connection to the web server
+
+# DMZ and LAN Traffic Firewalls
