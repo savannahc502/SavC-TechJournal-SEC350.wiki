@@ -13,8 +13,8 @@
 |-----------------------------------|--------------------------------------------------------------------------|
 | Configure Firewall Zones          | `configure`<br/>`set zone-policy zone <zone> interface <interface>`                                    |
 | Default Drop and Log Rules        | `set firewall name <firewall name> default-action drop`<br/>`set firewall name <firewall name> enable-default-log` |
-| Assign Firewalls to Zones         | `set zone-policy zone <zone> from <zone> firewall name <firewall name>`<br/>` |
+| Assign Firewalls to Zones         | `set zone-policy zone <zone> from <zone> firewall name <firewall name>`<br/> |
 | Create Firewall Rules             | `set firewall name <firewall name> rule <rule number>`<br/>`set firewall name <firewall name > rule <rule number> action <action>`<br/>`set firewall name <firewall name> rule <rule number> description "<description>"`<br/>`set firewall name <firewall name > rule <rule number> destination address <address>`<br/>`set firewall name <firewall name> rule <rule number> destination port <port>`<br/>`set firewall name <firewall name> rule <rule number> protocol <protocol>` |
 | Allow Established Connections     | `set firewall name <firewall name> rule <rule numeber> state established enable`             |
-| Enable Logs                       | `tail -f /var/log/messages | grep <filter>`                                                          |
+| Enable Logs                       | `tail -f /var/log/messages` | grep <filter>`                                                          |
 
