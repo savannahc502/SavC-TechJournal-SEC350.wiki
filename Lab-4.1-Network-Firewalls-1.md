@@ -148,6 +148,7 @@ set firewall name LAN-to-DMZ rule 1 action accept
 set firewall name LAN-to-DMZ rule 1 state established enable
 
 ```
+* This took some troubleshooting, consulted Natalie Eckles for help 
 
 ## Deliverable 4 
 
