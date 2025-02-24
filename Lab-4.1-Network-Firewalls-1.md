@@ -309,3 +309,11 @@ Show correct connections from mgmt02-savannah
 ## Deliverable 12
 From mgmt01, Run an ssh test on web01 with a tag that indicates that this is a test of fw-mgmt. Take a screenshot of the resulting log within wazuh.
 
+
+
+troubleshooting
+
+delete the source address in the lantomgmt rule
+
+![image](https://github.com/user-attachments/assets/a93054ba-9929-43f6-84ca-2594bbd46ceb)
+
