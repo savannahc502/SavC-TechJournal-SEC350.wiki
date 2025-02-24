@@ -178,6 +178,7 @@ set firewall name WAN-to-LAN enable-default-log
 set zone-policy zone LAN from WAN firewall name WAN-to-LAN
 set firewall name WAN-to-LAN rule 1 description "allow connections back out"
 set firewall name WAN-to-LAN rule 1 action accept
+set firewall name WAN-to-LAN rule 1 state related enable
 set firewall name WAN-to-LAN rule 1 state established enable
 ```
 
