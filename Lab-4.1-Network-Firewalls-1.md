@@ -117,4 +117,4 @@ save
 ![image](https://github.com/user-attachments/assets/16d0bb94-a861-4f3c-a4e6-74d972e4f616)
 
 
-
+# Wazuh Ports 1515/TCP and 1516/TCP
