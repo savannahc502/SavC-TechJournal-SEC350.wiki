@@ -137,7 +137,7 @@ set firewall name DMZ-to-LAN rule 10 description "agent to wazuh"
 set firewall name DMZ-to-LAN rule 10 action accept
 set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
 set firewall name DMZ-to-LAN rule 10 destination port 1514,1515
-set firewall name DMZ-to-LAN rule 10 protocol TCP
+set firewall name DMZ-to-LAN rule 10 protocol tcp
 
 set firewall name DMZ-to-LAN rule 1 description "allow connections back out"
 set firewall name DMZ-to-LAN rule 1 action accept
@@ -152,4 +152,40 @@ set firewall name LAN-to-DMZ rule 1 state established enable
 
 ## Deliverable 4 
 
+![image](https://github.com/user-attachments/assets/ea7cb71e-8c03-4224-906f-1a7dc62a2558)
+
 A screenshot of the new LAN-to-DMZ rule 1 that allows established connections back through the LAN-to-DMZ firewall.
+
+# Configure LAN-TO-WAN Firewall
+
+Create a default LAN to WAN firewall and associate it with the appropriate zone policy.  This firewall will have only one rule allowing LAN clients to initiate WAN connections.
+
+```
+set firewall name LAN-to-WAN default-action drop
+set firewall name LAN-to-WAN enable-default-log
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+set firewall name LAN-to-WAN rule 1 action accept
+```
+
+
+# Configure WAN-TO-LAN Firewall
+
+Create the WAN-TO-LAN firewall, link it to the appropriate zones and allow established connections back from WAN to LAN
+
+```
+set firewall name WAN-to-LAN default-action drop
+set firewall name WAN-to-LAN enable-default-log
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+set firewall name WAN-to-LAN rule 1 description "allow connections back out"
+set firewall name WAN-to-LAN rule 1 action accept
+set firewall name WAN-to-LAN rule 1 state established enable
+```
+
+## Deliverable 5
+Submit a screenshot showing a LAN-TO-WAN browsing session between wks01 and champlain.edu
+
+![image](https://github.com/user-attachments/assets/532a3359-1860-48a0-959f-53752f470790)
+
+# Configure LAN to DMZ Firewall
+
+
