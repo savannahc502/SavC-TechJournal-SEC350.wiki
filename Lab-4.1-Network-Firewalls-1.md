@@ -98,3 +98,23 @@ save
 Shows a failed wget or followed by a successful connection to the web server
 
 # DMZ and LAN Traffic Firewalls
+I need to create default firewalls for LAN and DMZ and link them to zone policies
+
+```
+set firewall name LAN-to-DMZ default-action drop
+set firewall name LAN-to-DMZ enable-default-log
+set firewall name DMZ-to-LAN default-action drop
+set firewall name DMZ-to-LAN enable-default-log
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+
+commit
+save
+```
+
+![image](https://github.com/user-attachments/assets/66c2117a-75ef-4aac-a887-92eacd1674ae)
+
+![image](https://github.com/user-attachments/assets/16d0bb94-a861-4f3c-a4e6-74d972e4f616)
+
+
+
