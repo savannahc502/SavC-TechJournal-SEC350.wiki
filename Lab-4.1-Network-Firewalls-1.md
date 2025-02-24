@@ -270,7 +270,6 @@ set firewall name LAN-to-MGMT rule 10 protocol TCP
 set firewall name LAN-to-MGMT rule 20 description "MGMT to WAZUH ports 443 and 22"
 set firewall name LAN-to-MGMT rule 20 action accept
 set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10
-set firewall name LAN-to-MGMT rule 20 source address 172.16.150.10
 set firewall name LAN-to-MGMT rule 20 destination port 443,22
 set firewall name LAN-to-MGMT rule 20 protocol TCP
 
