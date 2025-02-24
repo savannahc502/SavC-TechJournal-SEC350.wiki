@@ -143,4 +143,12 @@ set firewall name DMZ-to-LAN rule 1 description "allow connections back out"
 set firewall name DMZ-to-LAN rule 1 action accept
 set firewall name DMZ-to-LAN rule 1 state established enable
 
+set firewall name LAN-to-DMZ rule 1 description "allow connections back out"
+set firewall name LAN-to-DMZ rule 1 action accept
+set firewall name LAN-to-DMZ rule 1 state established enable
+
 ```
+
+## Deliverable 4 
+
+A screenshot of the new LAN-to-DMZ rule 1 that allows established connections back through the LAN-to-DMZ firewall.
