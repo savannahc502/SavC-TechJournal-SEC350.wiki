@@ -1,0 +1,92 @@
+# Pre-Lab Goals & Architecture
+
+![image](https://github.com/user-attachments/assets/b1f82ec4-bb4f-4fbe-a11f-d11024fe2ba7)
+
+The goal of this lab is to shutdown traffic between the LAN, DMZ,WAN and MGMT Networks and create custom rules for the fw01-savannah firewall and the fw-mgmt-savannah firewall. Some configurations were given by the instructor, but the majority required trial and error. 
+
+# Prerequisites
+Make sure that the following can be done to ensure proper connectivity (should have been completed in prior labs): 
+* rw01 can ping web01 via its static route > ping 172.16.50.3
+* rw01 can browse to web01 > go to web's IP address in browser (172.16.50.3)
+* wks01 can browse web01 > go to web's IP address in browser (172.16.50.3)
+* wks01 can browse wazuh > go to jump's IP address in browser (172.16.200.10)
+  - Remeber to use https since the protocol is 443! 
+* web01 can ping wazuh > ping 172.16.200.10
+
+# Configuring fw01-savannah 
+
+First, the firewall zones will be linked to interfaces. After, I will create firewalls for WAN to DMZ and DMZ to WAN, then lock them down with a default drop directive, and then log violations of the firewall rules. I will also assign firewalls to the respective direction of communication between zones.
+
+
+```
+# Create and link firewall zones to interfaces (eth0, eth1, eth2)
+
+configure
+set zone-policy zone WAN interface eth0
+set zone-policy zone DMZ interface eth1
+set zone-policy zone LAN interface eth2
+
+# Create default drop and log rules across fw01
+
+set firewall name WAN-to-DMZ default-action drop
+set firewall name DMZ-to-WAN default-action drop
+set firewall name WAN-to-DMZ enable-default-log
+set firewall name DMZ-to-WAN enable-default-log
+
+# Assigning Firewalls to Zones
+set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
+set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
+commit 
+save
+```
+
+## Deliverable 1
+
+![image](https://github.com/user-attachments/assets/13d26be8-dc58-477f-bcfc-ef37625bfb51)
+* At this point, connect to web01 via rw01, it should fail. 
+* ping web01 at 172.16.50.3 from rw01-savannah
+
+```
+tail -f /var/log/messages | grep WAN
+```
+* Now, lets see if the monitoring on fw01-savannah works. Run the above command on fw01-savannah
+* While that command is active, try the connection test between web01 and rw01 
+* The fail connections should be observed as below
+
+![image](https://github.com/user-attachments/assets/45011590-00a1-4a97-a473-7b74b0a5c5bb)
+
+# Allow HTTP Inbound 
+
+Now, I want to Allow http traffic from the WAN to the DMZ based web01 (172.16.50.3).
+
+```
+set firewall name WAN-to-DMZ rule 10
+set firewall name WAN-to-DMZ rule 10 action accept
+set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
+set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall name WAN-to-DMZ rule 10 destination port 80
+set firewall name WAN-to-DMZ rule 10 protocol tcp
+
+commit
+save
+```
+
+![image](https://github.com/user-attachments/assets/6937d31f-9c50-429e-b012-d608f70bee5b)
+
+
+Connecting to web01-savannah on rw01-savannah will still fail via http, as shown below: 
+![image](https://github.com/user-attachments/assets/76d051c2-0206-498f-a6a5-6edf68f08ea5)
+* This is because the communication was stopped on the way back out, not on the way in.  We need to explicitly tell the DMZ-TO-WAN firewall to allow established connections initiated from the WAN back out again. 
+
+# Allowing http established connections back out
+
+```
+set firewall name DMZ-to-WAN rule 1 description "allow established connections back out"
+set firewall name DMZ-to-WAN rule 1 action accept
+set firewall name DMZ-to-WAN rule 1 state established enable
+
+commit
+save
+```
+
+![image](https://github.com/user-attachments/assets/14368121-feae-49f4-9560-5da7dc14996d)
