@@ -22,6 +22,7 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 
 [[Lab 3.2 Wazuh]]
 
-## Week 4: Network Firewall Security
+## Week 4-5: Network Firewall Security
 
 [[Lab 4.1 Network Firewalls 1]]
+* [[Week 4 VyOS Configurations]]
