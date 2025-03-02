@@ -85,4 +85,12 @@ Screenshot of when attempting to run `cat /etc/passwd`
 ![image](https://github.com/user-attachments/assets/2b3e9510-3ff8-4fa5-bac6-732e73923da1)
 
 # Deliverable 5: 
- Find the error or warning associated with Deliverable 4 in the apache error_log.
+Find the error or warning associated with Deliverable 4 in the apache error_log.
+
+![image](https://github.com/user-attachments/assets/467d253a-94cc-457e-aee7-4f6d4539c23c)
+
+# Deliverable 6: 
+Same events but in Wazuh
+
+![image](https://github.com/user-attachments/assets/cc61e6fb-06c9-4769-8d96-b72f9d9c86d7)
+
