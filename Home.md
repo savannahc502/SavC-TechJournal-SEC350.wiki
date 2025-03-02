@@ -26,3 +26,7 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 
 [[Lab 4.1 Network Firewalls 1]]
 * [[Week 4 VyOS Configurations]]
+
+# Week 6: Wazuh and Web App Firewall
+
+[[Lab 5.1 Wazuh WAF]]
