@@ -30,3 +30,5 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 # Week 6: Wazuh and Web App Firewall
 
 [[Lab 5.1 Wazuh WAF]]
+
+[[Lab 6.1 Port Forwarding and Jump Boxes]]
