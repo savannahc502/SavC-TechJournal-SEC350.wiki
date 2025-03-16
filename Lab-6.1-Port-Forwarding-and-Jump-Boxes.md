@@ -4,4 +4,5 @@ Rw01 knows the internal routing for our DMZ and used this information to create 
 
 ```
 ip route # shows the static route to be deleted
+
 ```
