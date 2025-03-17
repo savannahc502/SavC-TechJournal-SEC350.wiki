@@ -3,15 +3,15 @@ This assessment will involve rebuilding our environment from scratch, with some 
 
 | Box Name | Notes | Configuration Notes | 
 | -------- | ----- | ------------------- | 
-| dhcp02-savannah | LAN based Ubuntu DHCP server. Serve a pool of dhcp addresses to the LAN from .100 to .150. | 
+| dhcp02-savannah | LAN based Ubuntu DHCP server. Serve a pool of dhcp addresses to the LAN from .100 to .150. Wazuh Agent. | [Wazuh Agent Install](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh#wazuhossec-agent-on-web01-savannah) |
 | edge02-savannah | New Firewall, similar VyOS configurations to replace fw01. Three interfaces: WAN, DMZ, LAN. | 
 | fw-mgmt-savannah | Firewall to connect the LAN to MGMT | 
-| jump-savannah | Still will host the Wazuh on the management segmentation |
-| mgmt01-savannah | On the LAN interface |
-| mgmt02-savannah | On the LAN Management segment | 
-| nginx02-savannah | DMZ nginx web server running Ubuntu (replaces web01 and apache) |
+| jump-savannah | Still will host the Wazuh on the LAN management segmentation | 1) [Basic Configurations with Netplan](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.1-Segmentation#step-7-configure-jump01-savannah-for-wazuh) 2) [Installing Wazuh](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh#installation-on-wazuh-savannah) | 
+| mgmt01-savannah | On the LAN interface | [Basic Configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-2.2-Syslog-Organization-on-log01#set-up-mgmt01-savannah) Note that the static IP will need to be replaced by DHCP | 
+| mgmt02-savannah | On the LAN Management segment | [Basic Configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.1-Segmentation#step-4-configure-mgmt02) | 
+| nginx02-savannah | DMZ nginx web server running Ubuntu (replaces web01 and apache). Wazuh Agent. | [Wazuh Agent Install](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh#wazuhossec-agent-on-web01-savannah) |
 | traveler02-savannah | WAN based road warrior running Windows 10, replacing the linux rw01. On the WAN. | 
-| wks01-savannah | On the LAN interface | [Basic Configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.1-Segmentation#step-1-configure-wks01): Note that the static IP will need to be replaced by DHCP | 
+| wks01-savannah | On the LAN interface | [Basic Configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.1-Segmentation#step-1-configure-wks01) Note that the static IP will need to be replaced by DHCP | 
 
 ## Self-Created Network Diagram
 No IP addresses are on this diagram since IP addressing requirements will be given day-of the exam. 
