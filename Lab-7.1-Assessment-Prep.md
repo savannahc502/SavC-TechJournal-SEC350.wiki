@@ -1,8 +1,8 @@
 # Assessment Overview
 This assessment will involve rebuilding our environment from scratch, with some additional VMs to configure as well. It will be a three zone network. 
 
-| Box Name | Notes | 
-| -------- | ----- | 
+| Box Name | Notes | Configuration Notes | 
+| -------- | ----- | ------------------- | 
 | dhcp02-savannah | LAN based Ubuntu DHCP server. Serve a pool of dhcp addresses to the LAN from .100 to .150. | 
 | edge02-savannah | New Firewall, similar VyOS configurations to replace fw01. Three interfaces: WAN, DMZ, LAN. | 
 | fw-mgmt-savannah | Firewall to connect the LAN to MGMT | 
@@ -11,7 +11,7 @@ This assessment will involve rebuilding our environment from scratch, with some 
 | mgmt02-savannah | On the LAN Management segment | 
 | nginx02-savannah | DMZ nginx web server running Ubuntu (replaces web01 and apache) |
 | traveler02-savannah | WAN based road warrior running Windows 10, replacing the linux rw01. On the WAN. | 
-| wks01-savannah | On the LAN interface | 
+| wks01-savannah | On the LAN interface | [Basic Configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.1-Segmentation#step-1-configure-wks01): Note that the static IP will need to be replaced by DHCP | 
 
 ## Self-Created Network Diagram
 No IP addresses are on this diagram since IP addressing requirements will be given day-of the exam. 
@@ -19,4 +19,3 @@ No IP addresses are on this diagram since IP addressing requirements will be giv
 ![image](https://github.com/user-attachments/assets/1a6dc652-62fc-468a-98fd-03b947d0a230)
 
 [Default VM Passwords](https://docs.google.com/document/d/1h97gchVRnHQyo4mL3GtkHYTuKJqeFtwbqCwcLnZ1Reo/edit?tab=t.0#heading=h.m87nwp9nkyur)
-
