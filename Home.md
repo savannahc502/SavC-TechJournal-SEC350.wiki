@@ -32,3 +32,7 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 [[Lab 5.1 Wazuh WAF]]
 
 [[Lab 6.1 Port Forwarding and Jump Boxes]]
+
+# Week 7: Assessment
+
+[[7.1 Assessment Prep]]
