@@ -19,3 +19,54 @@ No IP addresses are on this diagram since IP addressing requirements will be giv
 ![image](https://github.com/user-attachments/assets/1a6dc652-62fc-468a-98fd-03b947d0a230)
 
 [Default VM Passwords](https://docs.google.com/document/d/1h97gchVRnHQyo4mL3GtkHYTuKJqeFtwbqCwcLnZ1Reo/edit?tab=t.0#heading=h.m87nwp9nkyur)
+
+Note: There may be a jump box on the DMZ, unsure if it will be on the exam. 
+
+# Playbook
+
+A rundown of some basic steps for the assessment. They may have to be changed and altered to the specifics of the assessment documentation. 
+
+## Edge01 (Three Interface VyOS Firewall) 
+
+NetAdapter1: SEC-350-02-WAN
+NetAdapter2: SEC-350-02-DMZ
+NetAdapter3: SEC-350-02-LAN
+
+Follow [these configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/fw01-savannahconfigs.txt) from after lab four. Some other helpful configurations will be:
+
+WAN to DMZ allowing SSH: 
+```
+set firewall name WAN-to-DMZ rule 20 action 'accept'
+set firewall name WAN-to-DMZ rule 20 description 'allow SSH from WAN to DMZ'
+set firewall name WAN-to-DMZ rule 20 destination port '22'
+set firewall name WAN-to-DMZ rule 20 protocol 'tcp'
+set firewall name WAN-to-DMZ rule 20 source address '10.0.17.0/24'
+```
+
+Allow NAT for the LAN:
+```
+set nat source rule 15 description 'NAT for LAN'
+set nat source rule 15 outbound-interface 'eth0'
+set nat source rule 15 source address '172.16.150.0/24'
+set nat source rule 15 translation address 'masquerade'
+```
+
+Allow NAT HTTP to WEB01:
+```
+set nat destination rule 10 description 'http to web01'
+set nat destination rule 10 destination port '80'
+set nat destination rule 10 inbound-interface 'eth0'
+set nat destination rule 10 protocol 'tcp'
+set nat destination rule 10 translation address '172.16.50.3'
+set nat destination rule 10 translation port '80'
+```
+
+Allow NAT SSH to Jump: 
+```
+set nat destination rule 20 description 'SSH->JUMP'
+set nat destination rule 20 destination port '22'
+set nat destination rule 20 inbound-interface 'eth0'
+set nat destination rule 20 protocol 'tcp'
+set nat destination rule 20 translation address '172.16.50.4'
+set nat destination rule 20 translation port '22'
+```
