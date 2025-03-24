@@ -32,41 +32,84 @@ NetAdapter1: SEC-350-02-WAN
 NetAdapter2: SEC-350-02-DMZ
 NetAdapter3: SEC-350-02-LAN
 
-Follow [these configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/fw01-savannahconfigs.txt) from after lab four. Some other helpful configurations will be:
-
-WAN to DMZ allowing SSH: 
+Set up the ssh, hostname, route: 
 ```
-set firewall name WAN-to-DMZ rule 20 action 'accept'
-set firewall name WAN-to-DMZ rule 20 description 'allow SSH from WAN to DMZ'
-set firewall name WAN-to-DMZ rule 20 destination port '22'
-set firewall name WAN-to-DMZ rule 20 protocol 'tcp'
-set firewall name WAN-to-DMZ rule 20 source address '10.0.17.0/24'
+set system host-name 'edge01-savannah'
+set system name-server '10.0.17.2'
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+set service ssh listen-address '0.0.0.0'
+set system login user vyos authentication plaintext-password <Password>
 ```
 
-Allow NAT for the LAN:
+After configurations are complete, change the SSH to:
 ```
-set nat source rule 15 description 'NAT for LAN'
-set nat source rule 15 outbound-interface 'eth0'
-set nat source rule 15 source address '172.16.150.0/24'
-set nat source rule 15 translation address 'masquerade'
+set service ssh listen-address '172.16.150.2'
 ```
 
-Allow NAT HTTP to WEB01:
+I followed [these configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/fw01-savannahconfigs.txt) from after lab four. Then, I altered them a bit to create [these configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/firewallconfig_preassessment.txt) for the pre-assessment prep. 
+
+## Traveler
+
+* NetAdapter1: SEC-350-02 WAN
+* IP: 10.0.17.18/24
+* DNS/Gateway: 10.0.17.2
+* Hostname: traveler01-savannah
+* Add admin 'savannah' account 
+
+Install OpenSSH if "ssh" folder does not exist:
 ```
-set nat destination rule 10 description 'http to web01'
-set nat destination rule 10 destination port '80'
-set nat destination rule 10 inbound-interface 'eth0'
-set nat destination rule 10 protocol 'tcp'
-set nat destination rule 10 translation address '172.16.50.3'
-set nat destination rule 10 translation port '80'
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
 ```
 
-Allow NAT SSH to Jump: 
+Passwordless Authentication to Jump: 
 ```
-set nat destination rule 20 description 'SSH->JUMP'
-set nat destination rule 20 destination port '22'
-set nat destination rule 20 inbound-interface 'eth0'
-set nat destination rule 20 protocol 'tcp'
-set nat destination rule 20 translation address '172.16.50.4'
-set nat destination rule 20 translation port '22'
+ssh-keygen
+cat ~/.ssh/id_rsa.pub | ssh savannah@ipaddress "mkdir ~/.ssh; cat >> ~/.ssh/authorized_keys"
 ```
+
+## DHCP 
+* NetAdapter1: SEC-350-02-LAN
+* IP: 172.16.150.40/24
+
+```
+# Add a User
+adduser savannah
+usermod -aG sudo savannah
+
+# Change the Hostname
+sudo nano /etc/cloud/cloud.cfg
+sudo nano /etc/hostname
+
+# Apply Netplan
+sudo nano /etc/netplan/00-installer-config.yaml
+sudo netplan apply
+```
+* [Example Netplan file](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/dhcp_preassessment.yaml)
+
+### Installing DHCP 
+
+[Source](https://documentation.ubuntu.com/server/how-to/networking/install-isc-dhcp-server/index.html) 
+
+```
+sudo apt update
+sudo apt install isc-dhcp-server -y
+sudo rm /etc/dhcp/dhcpd.conf
+sudo nano /etc/dhcp/dhcpd.conf
+sudo systemctl restart isc-dhcp-server.service
+```
+* [Example DHCP Config File](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/dhcp_preassessment.conf)
+
+### Wazuh Install
+
+Follow [wazuh install](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh#wazuhossec-agent-on-web01-savannah) example, since the DHCP server needs to be a Wazuh agent 
+
+# NGINX 
+NetAdapter1: SEC-350-02-DMZ
+IP: 172.16.50.3/29
+
+
+### Wazuh Install
+
+Follow [wazuh install](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh#wazuhossec-agent-on-web01-savannah) example, since the NGINX server needs to be a Wazuh agent 
