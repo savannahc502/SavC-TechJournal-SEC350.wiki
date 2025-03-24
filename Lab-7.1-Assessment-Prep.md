@@ -62,6 +62,7 @@ Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 Start-Service sshd
 Set-Service -Name sshd -StartupType Automatic
 ```
+* https://github.com/savannahc502/SavC-TechJournal-SYS265/wiki/Deep-Dive-into-Ansible-%26-SSH%3A-Part-2-on-Windows#troubleshooting-openssh-installation
 
 Passwordless Authentication to Jump: 
 ```
