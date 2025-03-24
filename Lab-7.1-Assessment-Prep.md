@@ -105,10 +105,41 @@ sudo systemctl restart isc-dhcp-server.service
 
 Follow [wazuh install](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/Lab-3.2-Wazuh#wazuhossec-agent-on-web01-savannah) example, since the DHCP server needs to be a Wazuh agent 
 
-# NGINX 
+## NGINX 
 NetAdapter1: SEC-350-02-DMZ
 IP: 172.16.50.3/29
 
+```
+adduser savannah
+usermod -aG sudo savannah
+sudo nano /etc/cloud/cloud.cfg
+sudo nano /etc/hostname
+sudo nano /etc/netplan/00-installer-config.yaml
+sudo netplan apply
+```
+* Use the Netplan example from DHCP but change the addresses
+  - dhcp addresses: 172.16.50.3/29
+  - nameservers addresses: 172.16.50.2
+  - routes via: 172.16.50.2
+
+### NGINX Install
+```
+# Temporary Rule
+set firewall name DMZ-to-WAN rule 99 action accept
+
+# Install NGINX
+sudo apt update
+sudo apt install nginx
+sudo systemctl enable nginx
+sudo systemctl status nginx
+
+# Edit the HTML File and Make it Fun 
+sudo rm /var/www/html/index.nginx-debian.html
+sudo nano /var/www/html/index.html
+
+# Remove temporary Rule
+delete firewall name DMZ-to-WAN rule 99
+```
 
 ### Wazuh Install
 
