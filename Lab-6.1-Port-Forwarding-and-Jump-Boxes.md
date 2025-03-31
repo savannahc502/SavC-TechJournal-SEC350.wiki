@@ -9,3 +9,6 @@ jump = log
 set firewall name DMZ-to-WAN default-action accept
 
 set firewall name WAN-to-DMZ default-action accept
+
+
+![image](https://github.com/user-attachments/assets/3e90090b-a3ca-4c54-ac93-b49e357e5ce9)
