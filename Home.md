@@ -36,3 +36,5 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 # Week 7: Assessment
 
 [[Lab 7.1 Assessment Prep]]
+
+[[Post Assessment Notes]]
