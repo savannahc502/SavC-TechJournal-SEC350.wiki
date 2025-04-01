@@ -5,4 +5,5 @@
 # Firewall Configs
 
 [edge01-savannah configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/Assessment_Attempt2/edge01_configs.txt)
+
 [fwmgmt-savannah configurations](https://github.com/savannahc502/SavC-TechJournal-SEC350/blob/main/Assessment_Attempt2/fwmgmt_configs.txt)
