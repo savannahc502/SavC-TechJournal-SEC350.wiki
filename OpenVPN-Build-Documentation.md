@@ -15,9 +15,9 @@ For this assignment, we decided to implement OpenVPN on Savannah's (my) virtual 
 > **Prerequisite Requirement:** This build documentation covers the implementation of a VPN solution between traveler and jump. In the [previous lab, RDP was configured](https://github.com/savannahc502/SavC-TechJournal-SEC350/wiki/RDP-and-SSH-Tunneling) between jump and mgmt02. This is a prerequisite, as the goal is to go from traveler (vpn client) > jump (vpn server) > mgmt02 (RDP).
 
 
-# OpenVPN Server Implementation (CentOS 7)
+# Server Implementation (CentOS 7)
 
-# OpenVPN Client Implementation (Windows) 
+# Client Implementation (Windows) 
 
 # Test Case and Commands
 
