@@ -38,3 +38,11 @@ Welcome to the SavC-TechJournal-SEC350 wiki! This chronicles my labs and notes f
 [[Lab 7.1 Assessment Prep]]
 
 [[Post Assessment Notes]]
+
+# Week 9-15: Security Solutions
+ 
+[[RDP and SSH Tunneling]]
+
+[[OpenVPN Build Documentation]]
+
+[[Wazuh for Windows Logging]]
