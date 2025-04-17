@@ -90,7 +90,7 @@ set nat destination rule 30 inbound-interface eth0
 set nat destination rule 30 protocol udp
 set nat destination rule 30 translation address 172.16.50.4
 set nat destination rule 30 translation port 1194
-set nat destination rule 30 description 'Port Forward Wireguard from jump'
+set nat destination rule 30 description 'Port Forward OpenVPN from jump'
 ```
 
 # Test Case: OpenVPN Connection
