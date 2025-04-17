@@ -25,3 +25,33 @@ Add-DnsServerPrimaryZone -NetworkId “172.16.200.0/28” -ReplicationScope “D
 ```
 
 [Source](https://learn.microsoft.com/en-gb/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
+
+## Firewall Rules for Domain Joining
+
+I need to open many new ports to allow wks01-savannah to join the newly created savannah.local domain. 
+
+MGMT-to-LAN rules: 
+```
+set firewall name MGMT-to-LAN rule 30 action accept
+set firewall name MGMT-to-LAN rule 30 description “allow ad service ports”
+set firewall name MGMT-to-LAN rule 30 destination port “53,88,135,139,389,445,686,49152-65535,464,636,3268”
+set firewall name MGMT-to-LAN rule 30 protocol “tcp_udp”
+
+set firewall name MGMT-to-LAN rule 31 action accept
+set firewall name MGMT-to-LAN rule 31 description "allow dns service ports" 
+set firewall name MGMT-to-LAN rule 31 destination port "389,53,88,123,137,138,636"
+set firewall name MGMT-to-LAN rule 31 protocol udp
+```
+
+LAN-to-MGMT rules: 
+```
+set firewall name LAN-to-MGMT rule 30 action accept
+set firewall name LAN-to-MGMT rule 30 description "allow ad service ports"
+set firewall name LAN-to-MGMT rule 30 destination port "88,135,53,88,135,139,389,445,686,49152-65535,464,636,3268”
+set firewall name LAN-to-MGMT rule tcp
+
+set firewall name LAN-to-MGMT rule 31 action accept
+set firewall name LAN-to-MGMT rule 31 description "allow dns service ports" 
+set firewall name LAN-to-MGMT rule 31 destination port "389,53,88,123,137,138,636"
+set firewall name LAN-to-MGMT rule 31 protocol udp
+```
