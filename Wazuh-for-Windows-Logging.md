@@ -55,3 +55,22 @@ set firewall name LAN-to-MGMT rule 31 description "allow dns service ports"
 set firewall name LAN-to-MGMT rule 31 destination port "389,53,88,123,137,138,636"
 set firewall name LAN-to-MGMT rule 31 protocol udp
 ```
+
+## Domain Joining Workstation to Domain
+
+The mgmt02-savannah box is located at 172.16.200.11. As such, since it is now the DNS server, the workstation wks01-savannah needs to have its DNS location changed: 
+
+![image](https://github.com/user-attachments/assets/d6782063-eb34-41b5-98eb-467b1e2157d7)
+
+To actually join the domain: Control panel > system and security > system > change settings > change > domain > savannah.local > restart the computer. 
+
+Once restarted, the workstation should successfully be on the savannah.local domain! 
+
+## Deliverable 1
+
+![image](https://github.com/user-attachments/assets/8407b30d-de1a-4433-9def-6d860a42b5a1)
+
+# Installing Wazuh Agent on Windows 
+
+
+
