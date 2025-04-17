@@ -96,7 +96,8 @@ set nat destination rule 30 description 'Port Forward Wireguard from jump'
 # Test Case: OpenVPN Connection
 
 Now that the OpenVPN server has been installed on jump, the client configuration file saved to traveler, the OpenVPN client software downloaded onto traveler, and the firewall configurations added, we can test out the VPN connection. 
-* Right click on the OpenVPN GUI item in the carrot of the task bar. There will be an option to select Import > Import File: 
+
+Right click on the OpenVPN GUI item in the carrot of the task bar. There will be an option to select Import > Import File: 
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/bd32d972-cddb-42a7-af1a-25b460d6c0bd" />
