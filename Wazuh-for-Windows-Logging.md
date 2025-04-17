@@ -72,5 +72,9 @@ Once restarted, the workstation should successfully be on the savannah.local dom
 
 # Installing Wazuh Agent on Windows 
 
+On Workstation (has internet connectivity): 
+```
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi -OutFile ${env.tmp}\wazuh-agent; msiexec.exe /i ${env.tmp}\wazuh-agent /q WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_NAME='wks01-savannah' WAZUH_REGISTRATION_SERVER='172.16.200.10'
 
-
+NET START WazuhSvc
+```
