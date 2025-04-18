@@ -97,3 +97,15 @@ Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-
 NET START WazuhSvc
 ```
 
+Add the new Wazuh agents to the windows group by running these commands on wazuh-manager box: 
+```
+sudo /var/ossec/bin/agent_groups -a -g windows
+sudo /var/ossec/bin/agent_groups -a -i <agent_number> -g windows
+sudo /var/ossec/bin/agent_groups -a -i <agent_number> -g windows
+```
+
+## Deliverable 2 
+
+![image](https://github.com/user-attachments/assets/7c9a8b12-8cee-4209-af02-d16700f9e33a)
+
+# 
