@@ -108,4 +108,20 @@ sudo /var/ossec/bin/agent_groups -a -i <agent_number> -g windows
 
 ![image](https://github.com/user-attachments/assets/7c9a8b12-8cee-4209-af02-d16700f9e33a)
 
-# 
+# Wazuh Logging Tests
+
+The next few steps are to see if events are being properly logged in the Wazuh Server. 
+
+## Deliverable 3
+
+Logged into savannah.ciak-adm@savannah.local on wks1.  This should be a valid connection. The workstation login event should be found within the events for the wks1 agent.
+
+![image](https://github.com/user-attachments/assets/c7b04780-585e-458b-941c-10af4908e18e)
+
+## Deliverable 4
+
+Logged into eviluser@yourdomain on wks1. This should fail. Found the event where data.win.eventdata.targetUserName=eviluser
+
+![image](https://github.com/user-attachments/assets/efcae9a7-1d4d-4d20-92b6-a4ae81d43d6a)
+
+## Deliverable 5
