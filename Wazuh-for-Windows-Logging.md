@@ -125,3 +125,31 @@ Logged into eviluser@yourdomain on wks1. This should fail. Found the event where
 ![image](https://github.com/user-attachments/assets/efcae9a7-1d4d-4d20-92b6-a4ae81d43d6a)
 
 ## Deliverable 5
+
+I could not figure out what I was doing wrong with the SSH connection when attempting RDP, as it kept failing. These are the firewall configurations I attempted: 
+
+```
+set nat destination rule 20 description 'SSH->MGMT02'
+set nat destination rule 20 destination port '22'
+set nat destination rule 20 inbound-interface 'eth0'
+set nat destination rule 20 protocol 'tcp'
+set nat destination rule 20 translation address '172.16.200.11'
+set nat destination rule 20 translation port '22'
+
+set firewall name LAN-to-MGMT rule 50 action 'accept'
+set firewall name LAN-to-MGMT rule 50 description 'Allow SSH from LAN to MGMT'
+set firewall name LAN-to-MGMT rule 50 destination port '22'
+set firewall name LAN-to-MGMT rule 50 protocol 'tcp'
+set firewall name LAN-to-MGMT rule 50 source address '172.16.150.0/24'
+
+```
+
+Even when testing with all traffic accepted, I was unable to resolve the issue. However, I can show an RDP session being logged onto mgmt02-savannah from traveler01-savannah (which was configured in the previous lab). 
+
+I spent a couple of hours on this and may come back to it at a later time. 
+
+![image](https://github.com/user-attachments/assets/47562493-8e0c-4b93-9447-af411d5cf545)
+
+## Deliverable 6
+
+![image](https://github.com/user-attachments/assets/4883cc88-1d13-4f53-961b-31a5cedf79a7)
