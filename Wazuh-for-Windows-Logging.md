@@ -78,3 +78,22 @@ Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-
 
 NET START WazuhSvc
 ```
+
+Since mgmt02-savannah has no network connectivity, we have to come up with a solution to get the agent file downloaded. My solution was a temporary firewall rules that would be deleted after downloading: 
+```
+set firewall name MGMT-to-LAN rule 999 action accept
+set firewall name MGMT-to-LAN rule 999 protocol all
+
+set firewall name LAN-to-MGMT rule 999 action accept
+set firewall name LAN-to-MGMT rule 999 protocol all 
+
+# Make sure to delete the rules after!
+```
+
+On mgmt02:
+```
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi -OutFile ${env.tmp}\wazuh-agent; msiexec.exe /i ${env.tmp}\wazuh-agent /q WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_NAME='mgmt02-savannah' WAZUH_REGISTRATION_SERVER='172.16.200.10'
+
+NET START WazuhSvc
+```
+
